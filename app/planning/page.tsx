@@ -383,6 +383,7 @@ function PlanningContent() {
             <form onSubmit={handleAddPackingItem} className="flex gap-1.5 pt-2 border-t border-zinc-100">
               <input
                 type="text"
+                aria-label="Add new packing item"
                 placeholder="Add item..."
                 value={newPackingItem}
                 onChange={e => setNewPackingItem(e.target.value)}
@@ -423,9 +424,10 @@ function PlanningContent() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-zinc-500 uppercase">Day Theme</label>
+                    <label htmlFor="day-theme-input" className="text-[10px] font-bold text-zinc-500 uppercase">Day Theme</label>
                     <input
                       type="text"
+                      id="day-theme-input"
                       value={currentDay.theme}
                       onChange={e => updateDayField('theme', e.target.value)}
                       placeholder="e.g. Cultural Exploration"
@@ -433,9 +435,10 @@ function PlanningContent() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-zinc-500 uppercase">Daily Budget (₹)</label>
+                    <label htmlFor="daily-budget-input" className="text-[10px] font-bold text-zinc-500 uppercase">Daily Budget (₹)</label>
                     <input
                       type="number"
+                      id="daily-budget-input"
                       min={0}
                       value={currentDay.budget}
                       onChange={e => updateDayField('budget', Number(e.target.value))}
@@ -445,8 +448,9 @@ function PlanningContent() {
                 </div>
 
                 <div className="mt-4 space-y-1.5">
-                  <label className="text-[10px] font-bold text-zinc-500 uppercase">Day Notes</label>
+                  <label htmlFor="day-notes-textarea" className="text-[10px] font-bold text-zinc-500 uppercase">Day Notes</label>
                   <textarea
+                    id="day-notes-textarea"
                     value={currentDay.notes || ''}
                     onChange={e => updateDayField('notes', e.target.value)}
                     placeholder="Notes for this day..."
@@ -481,9 +485,10 @@ function PlanningContent() {
                       <div key={idx} className="bg-zinc-50 rounded-xl p-4 border border-zinc-100">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                           <div className="space-y-1">
-                            <label className="text-[9px] font-bold text-zinc-400 uppercase">Time</label>
+                            <label htmlFor={`act-time-${idx}`} className="text-[9px] font-bold text-zinc-400 uppercase">Time</label>
                             <input
                               type="text"
+                              id={`act-time-${idx}`}
                               value={act.time}
                               onChange={e => handleActivityChange(idx, 'time', e.target.value)}
                               placeholder="9:00 AM"
@@ -491,9 +496,10 @@ function PlanningContent() {
                             />
                           </div>
                           <div className="space-y-1 md:col-span-2">
-                            <label className="text-[9px] font-bold text-zinc-400 uppercase">Activity</label>
+                            <label htmlFor={`act-activity-${idx}`} className="text-[9px] font-bold text-zinc-400 uppercase">Activity</label>
                             <input
                               type="text"
+                              id={`act-activity-${idx}`}
                               value={act.activity}
                               onChange={e => handleActivityChange(idx, 'activity', e.target.value)}
                               placeholder="Visit the temple..."
@@ -501,8 +507,9 @@ function PlanningContent() {
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-[9px] font-bold text-zinc-400 uppercase">Cost</label>
+                            <label htmlFor={`act-cost-${idx}`} className="text-[9px] font-bold text-zinc-400 uppercase">Cost</label>
                             <select
+                              id={`act-cost-${idx}`}
                               value={act.cost}
                               onChange={e => handleActivityChange(idx, 'cost', e.target.value)}
                               className="w-full px-2.5 py-2 rounded-lg border border-zinc-200 text-[10px] font-medium outline-none focus:border-brand-gold transition-all appearance-none bg-white"
@@ -512,10 +519,11 @@ function PlanningContent() {
                           </div>
                         </div>
                         <div className="mt-2 space-y-1">
-                          <label className="text-[9px] font-bold text-zinc-400 uppercase">Location</label>
+                          <label htmlFor={`act-loc-${idx}`} className="text-[9px] font-bold text-zinc-400 uppercase">Location</label>
                           <div className="flex gap-2">
                             <input
                               type="text"
+                              id={`act-loc-${idx}`}
                               value={act.location}
                               onChange={e => handleActivityChange(idx, 'location', e.target.value)}
                               placeholder="Where exactly?"
@@ -523,6 +531,7 @@ function PlanningContent() {
                             />
                             <button
                               onClick={() => removeActivity(idx)}
+                              aria-label={`Remove activity ${idx + 1}`}
                               className="h-8 w-8 flex items-center justify-center rounded-lg text-zinc-400 hover:text-red-500 hover:bg-red-50 transition-colors flex-shrink-0"
                             >
                               <Trash2 className="h-3.5 w-3.5" />

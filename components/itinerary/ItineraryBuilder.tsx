@@ -165,13 +165,14 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
           <div className="space-y-4">
             {/* Destination Selector */}
             <div>
-              <label className="block text-xs font-extrabold uppercase tracking-widest text-gray-400 mb-1.5">
+              <label htmlFor="target-realm-input" className="block text-xs font-extrabold uppercase tracking-widest text-gray-400 mb-1.5">
                 Target Realm (Destination)
               </label>
               <div className="relative">
                 <Compass className="absolute left-3.5 top-3.5 h-4 w-4 text-indigo-400" />
                 <input
                   type="text"
+                  id="target-realm-input"
                   required
                   placeholder="e.g. Tokyo, Berlin, Bali..."
                   value={destination}
@@ -184,7 +185,7 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
             {/* Campaign Length */}
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-extrabold uppercase tracking-widest text-gray-400">
+                <label htmlFor="quest-duration-slider" className="text-xs font-extrabold uppercase tracking-widest text-gray-400">
                   Quest Duration (Days)
                 </label>
                 <span className="text-sm font-black text-indigo-400 bg-indigo-500/10 px-2.5 py-0.5 rounded-lg border border-indigo-500/20">
@@ -193,6 +194,7 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
               </div>
               <input
                 type="range"
+                id="quest-duration-slider"
                 min="1"
                 max="7"
                 value={duration}
@@ -218,6 +220,7 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
                     <button
                       key={v.name}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedVibe(v.name)}
                       className={`flex flex-col items-center justify-center p-2 rounded-xl text-center border transition-all ${
                         isSelected
@@ -247,6 +250,7 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
                     <button
                       key={diff}
                       type="button"
+                      aria-pressed={isSelected}
                       onClick={() => setSelectedDifficulty(diff)}
                       className={`flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border transition-all ${
                         isSelected
@@ -291,7 +295,14 @@ export default function ItineraryBuilder({ onBuildComplete }: ItineraryBuilderPr
             Matching stranger chemistry & mapping route coordinate nodes
           </p>
 
-          <div className="w-full max-w-[200px] bg-white/10 h-1.5 rounded-full overflow-hidden mt-6 border border-white/5">
+          <div
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuetext={`${progress}% loaded`}
+            className="w-full max-w-[200px] bg-white/10 h-1.5 rounded-full overflow-hidden mt-6 border border-white/5"
+          >
             <div
               style={{ width: `${progress}%` }}
               className="bg-gradient-to-r from-pink-500 to-indigo-500 h-full rounded-full transition-all duration-300"

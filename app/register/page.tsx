@@ -211,11 +211,12 @@ export default function Register() {
 
               <div className="space-y-3.5 pt-1">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <label htmlFor="register-username-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Create Unique Username
                   </label>
                   <input
                     type="text"
+                    id="register-username-input"
                     required
                     placeholder="e.g. travel_ranger"
                     value={username}
@@ -225,11 +226,12 @@ export default function Register() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <label htmlFor="register-email-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Secure Email Address
                   </label>
                   <input
                     type="email"
+                    id="register-email-input"
                     required
                     placeholder="explorer@wandersquad.com"
                     value={email}
@@ -239,12 +241,13 @@ export default function Register() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                  <label htmlFor="register-password-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                     Create Password
                   </label>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
+                      id="register-password-input"
                       required
                       placeholder="••••••••"
                       value={password}
@@ -253,6 +256,7 @@ export default function Register() {
                     />
                     <button
                       type="button"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600"
                     >
@@ -274,9 +278,10 @@ export default function Register() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">First Name</label>
+                  <label htmlFor="register-firstname-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">First Name</label>
                   <input
                     type="text"
+                    id="register-firstname-input"
                     required
                     placeholder="John"
                     value={firstName}
@@ -285,9 +290,10 @@ export default function Register() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Middle Name</label>
+                  <label htmlFor="register-middlename-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Middle Name</label>
                   <input
                     type="text"
+                    id="register-middlename-input"
                     placeholder="Alan"
                     value={middleName}
                     onChange={(e) => setMiddleName(e.target.value)}
@@ -295,9 +301,10 @@ export default function Register() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Last Name</label>
+                  <label htmlFor="register-lastname-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Last Name</label>
                   <input
                     type="text"
+                    id="register-lastname-input"
                     required
                     placeholder="Doe"
                     value={lastName}
@@ -309,8 +316,9 @@ export default function Register() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Gender</label>
+                  <label htmlFor="register-gender-select" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Gender</label>
                   <select
+                    id="register-gender-select"
                     value={gender}
                     onChange={(e) => setGender(e.target.value)}
                     className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-gold transition-all"
@@ -323,11 +331,12 @@ export default function Register() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Mobile Number</label>
+                  <label htmlFor="register-mobile-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Mobile Number</label>
                   <div className="relative">
                     <Smartphone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
                     <input
                       type="tel"
+                      id="register-mobile-input"
                       required
                       placeholder="+1 (555) 019-2831"
                       value={mobile}
@@ -341,11 +350,12 @@ export default function Register() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div className="space-y-1">
                   <div className="flex justify-between items-center text-[10px] font-bold uppercase tracking-wider text-zinc-450">
-                    <span>Age Level</span>
+                    <label htmlFor="register-age-slider">Age Level</label>
                     <span className="text-brand-gold font-extrabold">{age} Years Old</span>
                   </div>
                   <input
                     type="range"
+                    id="register-age-slider"
                     min="18"
                     max="60"
                     value={age}
@@ -393,6 +403,7 @@ export default function Register() {
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
+                      aria-pressed={preferredTravel === 'domestic'}
                       onClick={() => setPreferredTravel('domestic')}
                       className={`py-2 text-center text-xxs font-extrabold uppercase tracking-wider rounded-xl border transition-all ${
                         preferredTravel === 'domestic'
@@ -404,6 +415,7 @@ export default function Register() {
                     </button>
                     <button
                       type="button"
+                      aria-pressed={preferredTravel === 'international'}
                       onClick={() => setPreferredTravel('international')}
                       className={`py-2 text-center text-xxs font-extrabold uppercase tracking-wider rounded-xl border transition-all ${
                         preferredTravel === 'international'
@@ -417,11 +429,12 @@ export default function Register() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Origin Country</label>
+                  <label htmlFor="register-country-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Origin Country</label>
                   <div className="relative">
                     <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
                     <input
                       type="text"
+                      id="register-country-input"
                       required
                       placeholder="e.g. United States"
                       value={country}
@@ -442,9 +455,11 @@ export default function Register() {
                   </div>
                   <button
                     type="button"
+                    aria-pressed={travelWithStrangers}
+                    aria-label="Travel with Strangers toggle"
                     onClick={() => setTravelWithStrangers(!travelWithStrangers)}
                     className={`w-11 h-6 rounded-full transition-colors relative flex-shrink-0 ${
-                      travelWithStrangers ? 'bg-zinc-900' : 'bg-zinc-200'
+                      travelWithStrangers ? 'bg-zinc-950' : 'bg-zinc-200'
                     }`}
                   >
                     <div className={`h-4.5 w-4.5 bg-white rounded-full absolute top-0.75 transition-all shadow-sm ${
@@ -522,9 +537,10 @@ export default function Register() {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Instagram handle</label>
+                  <label htmlFor="register-instagram-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Instagram handle</label>
                   <input
                     type="text"
+                    id="register-instagram-input"
                     placeholder="@username"
                     value={instagram}
                     onChange={(e) => setInstagram(e.target.value)}
@@ -532,9 +548,10 @@ export default function Register() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Twitter/X handle</label>
+                  <label htmlFor="register-twitter-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Twitter/X handle</label>
                   <input
                     type="text"
+                    id="register-twitter-input"
                     placeholder="@username"
                     value={twitter}
                     onChange={(e) => setTwitter(e.target.value)}
@@ -542,9 +559,10 @@ export default function Register() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">LinkedIn handle</label>
+                  <label htmlFor="register-linkedin-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">LinkedIn handle</label>
                   <input
                     type="text"
+                    id="register-linkedin-input"
                     placeholder="in/username"
                     value={linkedin}
                     onChange={(e) => setLinkedin(e.target.value)}
@@ -555,8 +573,9 @@ export default function Register() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Preferred Group Category</label>
+                  <label htmlFor="register-travelstyle-select" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-450">Preferred Group Category</label>
                   <select
+                    id="register-travelstyle-select"
                     value={travelStyle}
                     onChange={(e) => setTravelStyle(e.target.value as 'solo' | 'group' | 'friends' | 'family')}
                     className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-xs font-semibold outline-none focus:border-brand-gold transition-all"

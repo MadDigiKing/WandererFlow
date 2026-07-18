@@ -70,6 +70,7 @@ export default function Header() {
               {/* Notification Bell */}
               <Link
                 href="/dashboard?tab=connections"
+                aria-label="View notifications"
                 className="relative h-8 w-8 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
               >
                 <Bell className="h-4 w-4 text-zinc-600" />
@@ -121,6 +122,8 @@ export default function Header() {
           {/* Mobile menu toggle */}
           <button
             onClick={() => setMobileOpen(prev => !prev)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
             className="md:hidden h-8 w-8 flex items-center justify-center rounded-full hover:bg-zinc-100 transition-colors"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -130,7 +133,7 @@ export default function Header() {
 
       {/* Mobile Nav Dropdown */}
       {mobileOpen && (
-        <div className="md:hidden max-w-6xl mx-auto mt-1 rounded-2xl border border-zinc-200 bg-white/95 backdrop-blur-lg shadow-premium p-3 space-y-1">
+        <nav aria-label="Mobile Navigation" className="md:hidden max-w-6xl mx-auto mt-1 rounded-2xl border border-zinc-200 bg-white/95 backdrop-blur-lg shadow-premium p-3 space-y-1">
           {navLinks.map(link => (
             <Link
               key={link.href}
@@ -153,7 +156,7 @@ export default function Header() {
               Sign Out
             </button>
           )}
-        </div>
+        </nav>
       )}
     </div>
   );

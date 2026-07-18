@@ -104,13 +104,14 @@ function BudgetPlannerForm() {
 
           {/* Destination */}
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+            <label htmlFor="budget-destination-input" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
               Select Destination Place
             </label>
             <div className="relative">
               <Compass className="absolute left-3 top-3.5 h-4 w-4 text-zinc-400" />
               <input
                 type="text"
+                id="budget-destination-input"
                 required
                 placeholder="e.g. Tokyo, Berlin, Bali..."
                 value={destination}
@@ -122,10 +123,11 @@ function BudgetPlannerForm() {
 
           {/* Trip Type */}
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+            <label htmlFor="budget-triptype-select" className="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
               Trip Type Category
             </label>
             <select
+              id="budget-triptype-select"
               value={tripType}
               onChange={(e) => setTripType(e.target.value)}
               className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 px-3.5 text-sm font-semibold outline-none focus:border-brand-gold transition-colors"
@@ -140,7 +142,7 @@ function BudgetPlannerForm() {
           {/* Persons Count */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <label htmlFor="budget-persons-slider" className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                 Number of Persons
               </label>
               <span className="text-[10px] font-bold bg-zinc-50 border border-zinc-200 px-2 py-0.5 rounded text-zinc-700">
@@ -149,6 +151,7 @@ function BudgetPlannerForm() {
             </div>
             <input
               type="range"
+              id="budget-persons-slider"
               min="1"
               max="12"
               value={persons}
@@ -160,7 +163,7 @@ function BudgetPlannerForm() {
           {/* Duration Days */}
           <div>
             <div className="flex justify-between items-center mb-1.5">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+              <label htmlFor="budget-duration-slider" className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                 Trip Duration (Days)
               </label>
               <span className="text-[10px] font-bold bg-zinc-50 border border-zinc-200 px-2 py-0.5 rounded text-zinc-700">
@@ -169,6 +172,7 @@ function BudgetPlannerForm() {
             </div>
             <input
               type="range"
+              id="budget-duration-slider"
               min="1"
               max="10"
               value={duration}

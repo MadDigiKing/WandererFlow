@@ -115,6 +115,8 @@ export default function SuggestionsPage() {
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <input
               type="text"
+              id="suggestions-search-input"
+              aria-label="Search destinations, countries, experiences"
               placeholder="Search destinations, countries, experiences..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -126,6 +128,8 @@ export default function SuggestionsPage() {
           <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-400" />
             <select
+              id="suggestions-category-select"
+              aria-label="Filter by category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="pl-9 pr-8 py-3 rounded-xl border border-zinc-200 bg-white text-xs font-bold outline-none focus:border-brand-gold transition-all appearance-none cursor-pointer"

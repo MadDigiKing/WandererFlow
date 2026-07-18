@@ -99,6 +99,7 @@ export default function VibeCheck() {
                   <button
                     key={cls.name}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                       setSelectedClass(cls);
                       setBonusStats({ stamina: 0, culture: 0, chill: 0, chaos: 0 });
@@ -130,7 +131,7 @@ export default function VibeCheck() {
           {/* Age Slider */}
           <div>
             <div className="flex justify-between items-center mb-1">
-              <label className="text-xs font-extrabold uppercase tracking-widest text-gray-400">
+              <label htmlFor="lobby-entry-age" className="text-xs font-extrabold uppercase tracking-widest text-gray-400">
                 Lobby Entry Age
               </label>
               <span className="text-sm font-black text-pink-400 bg-pink-500/10 px-2 py-0.5 rounded border border-pink-500/20">
@@ -139,6 +140,7 @@ export default function VibeCheck() {
             </div>
             <input
               type="range"
+              id="lobby-entry-age"
               min="18"
               max="35"
               value={age}
@@ -159,6 +161,7 @@ export default function VibeCheck() {
                   <button
                     key={tag}
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => toggleTag(tag)}
                     className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold uppercase tracking-wider border transition-all ${
                       isSelected
@@ -205,6 +208,7 @@ export default function VibeCheck() {
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
+                        aria-label={`Decrease ${statName}`}
                         onClick={() => handleAdjustStat(statName, -1)}
                         disabled={bonusVal === 0}
                         className="w-6 h-6 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-gray-400 text-xs disabled:opacity-30 disabled:hover:bg-white/5 font-extrabold"
@@ -214,6 +218,7 @@ export default function VibeCheck() {
                       <span className="text-xs font-black w-6 text-center">{totalVal}</span>
                       <button
                         type="button"
+                        aria-label={`Increase ${statName}`}
                         onClick={() => handleAdjustStat(statName, 1)}
                         disabled={pointsLeft === 0}
                         className="w-6 h-6 flex items-center justify-center rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-gray-400 text-xs disabled:opacity-30 disabled:hover:bg-white/5 font-extrabold"

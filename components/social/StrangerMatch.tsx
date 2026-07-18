@@ -169,9 +169,10 @@ export default function StrangerMatch({ onJoinSquad }: StrangerMatchProps) {
           <div className="flex gap-4 items-center justify-center pt-2">
             <button
               onClick={() => handleAction('pass')}
+              aria-label="Pass squad match"
               className="flex h-14 w-14 items-center justify-center rounded-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/40 text-red-400 hover:text-red-300 shadow-[0_0_15px_rgba(239,68,68,0.2)] hover:scale-105 transition-all"
             >
-              <X className="h-6 w-6" />
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
             
             <button
