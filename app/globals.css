@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #FCFCFC;
+  --foreground: #09090B;
+  font-family: 'Outfit', 'Space Grotesk', sans-serif;
+}
+
+body {
+  color: var(--foreground);
+  background: #FCFCFC;
+  min-height: 100vh;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  background-image: 
+    radial-gradient(rgba(197, 168, 128, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  color: #09090B;
+  letter-spacing: -0.02em;
+}
+
+/* Premium Card Helper */
+.premium-card {
+  background: #FFFFFF;
+  border: 1px solid #E4E4E7; /* border-zinc-200 */
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+  border-radius: 16px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06), 0 0 15px -3px rgba(197, 168, 128, 0.15);
+  border-color: #C5A880; /* Muted gold highlight */
+}
+
+/* Premium Buttons */
+.premium-btn-black {
+  background: #09090B;
+  color: #FFFFFF;
+  border: 1px solid #09090B;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.premium-btn-black:hover {
+  background: #27272A;
+  border-color: #C5A880;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(197, 168, 128, 0.2);
+}
+
+.premium-btn-black:active {
+  transform: translateY(1px);
+}
+
+.premium-btn-outline {
+  background: #FFFFFF;
+  color: #09090B;
+  border: 1px solid #E4E4E7;
+  font-weight: 600;
+  transition: all 0.15s ease;
+  border-radius: 12px;
+}
+
+.premium-btn-outline:hover {
+  background: #FAFAFA;
+  border-color: #C5A880;
+  transform: translateY(-1px);
+}
+
+.premium-btn-outline:active {
+  transform: translateY(1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FCFCFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #E4E4E7;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A880;
+}
+
+/* Custom gaming nodes animation */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(197, 168, 128, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(197, 168, 128, 0.8);
+  }
+}
+.node-active {
+  animation: pulseGlow 2s infinite;
+  border-color: #C5A880;
+  background: #FFFFFF;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
